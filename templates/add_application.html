@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Application | TrackWise{% endblock %}
+
+{% block body %}
+<section class="form-page">
+    <h1>Add New Application</h1>
+    <p class="muted">Save the role, company, current status, and any notes you want to remember.</p>
+
+    <form action="/add" method="post" class="form-card wide-form">
+        <label>Company Name</label>
+        <input name="company" type="text" placeholder="Example: Google" required>
+
+        <label>Role</label>
+        <input name="role" type="text" placeholder="Example: Software Engineer Intern" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            <option value="">Select status</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Selected">Selected</option>
+        </select>
+
+        <label>Date Applied</label>
+        <input name="date_applied" type="date" required>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="5" placeholder="Add any notes, deadlines, links, or reminders here"></textarea>
+
+        <button type="submit">Save Application</button>
+    </form>
+</section>
+{% endblock %}

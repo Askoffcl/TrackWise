@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Register | TrackWise{% endblock %}
+
+{% block body %}
+<section class="auth-card">
+    <h1>Create Account</h1>
+    <p class="muted">Start tracking your applications in one place.</p>
+
+    <form action="/register" method="post" class="form-card">
+        <label>Username</label>
+        <input name="username" type="text" placeholder="Choose a username" required>
+
+        <label>Password</label>
+        <input name="password" type="password" placeholder="At least 6 characters" required>
+
+        <label>Confirm Password</label>
+        <input name="confirmation" type="password" placeholder="Re-enter password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="small-note">Already registered? <a href="/login">Login here</a>.</p>
+</section>
+{% endblock %}

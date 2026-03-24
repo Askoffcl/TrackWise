@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Login | TrackWise{% endblock %}
+
+{% block body %}
+<section class="auth-card">
+    <h1>Login</h1>
+    <p class="muted">Sign in and keep your internship search organized.</p>
+
+    <form action="/login" method="post" class="form-card">
+        <label>Username</label>
+        <input name="username" type="text" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="small-note">No account yet? <a href="/register">Create one here</a>.</p>
+</section>
+{% endblock %}

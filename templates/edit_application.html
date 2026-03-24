@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Application | TrackWise{% endblock %}
+
+{% block body %}
+<section class="form-page">
+    <h1>Edit Application</h1>
+    <p class="muted">Update the latest status or clean up the details.</p>
+
+    <form action="/edit/{{ application.id }}" method="post" class="form-card wide-form">
+        <label>Company Name</label>
+        <input name="company" type="text" value="{{ application.company }}" required>
+
+        <label>Role</label>
+        <input name="role" type="text" value="{{ application.role }}" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            <option value="Applied" {% if application.status == "Applied" %}selected{% endif %}>Applied</option>
+            <option value="Interview" {% if application.status == "Interview" %}selected{% endif %}>Interview</option>
+            <option value="Rejected" {% if application.status == "Rejected" %}selected{% endif %}>Rejected</option>
+            <option value="Selected" {% if application.status == "Selected" %}selected{% endif %}>Selected</option>
+        </select>
+
+        <label>Date Applied</label>
+        <input name="date_applied" type="date" value="{{ application.date_applied }}" required>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="5">{{ application.notes }}</textarea>
+
+        <button type="submit">Update Application</button>
+    </form>
+</section>
+{% endblock %}

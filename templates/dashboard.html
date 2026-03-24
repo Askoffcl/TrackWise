@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard | TrackWise{% endblock %}
+
+{% block body %}
+<section class="dashboard-header">
+    <div>
+        <p class="section-label">OVERVIEW</p>
+        <h1 class="dashboard-title">Internship Dashboard</h1>
+        <p class="dashboard-subtitle">
+            Track applications, monitor progress, and stay organized throughout your internship search.
+        </p>
+    </div>
+    <a class="primary-link" href="/add">+ Add Application</a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Applications</span>
+        <h2>{{ counts.total }}</h2>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Applied</span>
+        <h2>{{ counts.applied }}</h2>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Interview</span>
+        <h2>{{ counts.interview }}</h2>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Rejected</span>
+        <h2>{{ counts.rejected }}</h2>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Selected</span>
+        <h2>{{ counts.selected }}</h2>
+    </div>
+</section>
+
+<section class="dashboard-toolbar">
+    <div>
+        <h3 class="toolbar-title">Application Records</h3>
+        <p class="toolbar-subtitle">View and manage all your saved applications.</p>
+    </div>
+
+    <form method="get" action="/" class="filter-form">
+        <label for="status">Status</label>
+        <select name="status" id="status">
+            <option value="" {% if current_filter == "" %}selected{% endif %}>All</option>
+            <option value="Applied" {% if current_filter == "Applied" %}selected{% endif %}>Applied</option>
+            <option value="Interview" {% if current_filter == "Interview" %}selected{% endif %}>Interview</option>
+            <option value="Rejected" {% if current_filter == "Rejected" %}selected{% endif %}>Rejected</option>
+            <option value="Selected" {% if current_filter == "Selected" %}selected{% endif %}>Selected</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+</section>
+
+<section class="table-wrapper">
+    {% if applications %}
+        <table class="applications-table">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Date Applied</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td class="company-cell">{{ app.company }}</td>
+                        <td>{{ app.role }}</td>
+                        <td>
+                            <span class="status-pill status-{{ app.status|lower }}">{{ app.status }}</span>
+                        </td>
+                        <td>{{ app.date_applied }}</td>
+                        <td class="notes-cell">
+                            {{ app.notes if app.notes else "No notes added" }}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a class="edit-link" href="/edit/{{ app.id }}">Edit</a>
+                                <form action="/delete/{{ app.id }}" method="post" onsubmit="return confirm('Delete this application?');">
+                                    <button class="delete-btn" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <h3>No applications found</h3>
+            <p>You have not added any internship or job applications yet.</p>
+            <a class="primary-link" href="/add">Add Your First Application</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

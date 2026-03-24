@@ -1,0 +1,17 @@
+How to run TrackWise
+
+1. Open the project folder in VS Code or terminal.
+2. Install dependencies:
+
+   pip install -r requirements.txt
+
+3. Run the app:
+
+   python app.py
+
+4. Open the local link shown in the terminal, usually:
+   http://127.0.0.1:5000
+
+Notes:
+- The database file project.db will be created automatically the first time you run the app.
+- Change the secret key in app.py before deploying anywhere public.
